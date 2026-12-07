@@ -1,0 +1,26 @@
+<div
+  class="flash-alert-wrapper min-w-96 max-w-[33vw]"
+  style="--flash-duration: <%= duration_in_seconds %>s"
+  _="on animationend[animationName is 'flash-alert-exit']
+     or mousedown
+       from <[role='alert'] [aria-label='Close'], [role='alert'] .cursor-pointer/> in me
+     or keydown[key is 'Enter' or key is ' ']
+       from <[role='alert'] [aria-label='Close'], [role='alert'] .cursor-pointer/> in me
+     set my.style.height to `${my.offsetHeight}px`
+     set my.style.maxHeight to `${my.offsetHeight}px`
+     wait 20ms
+     add .is-collapsing to me
+     wait for transitionend
+     remove me"
+>
+  <%=
+    alert(
+      variant: type,
+      dismissible: true,
+      extra_classes: "flash-alert pointer-events-auto"
+    ) do
+      alert_icon
+      alert_title { message }
+    end
+  %>
+</div>

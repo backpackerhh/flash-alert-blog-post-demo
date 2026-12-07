@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Expense tracker</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="/css/flash_alert.css">
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://unpkg.com/htmx.org@2.0.4/dist/htmx.min.js"></script>
+    <script src="https://unpkg.com/hyperscript.org@0.9.14/dist/_hyperscript.min.js"></script>
+    <script src="/js/htmx-config.js"></script>
+  </head>
+  <body class="font-['Inter'] bg-zinc-100 text-zinc-900 antialiased">
+    <%= flash_alert_container(**flash_alert_data_from_header) %>
+
+    <header class="border-b border-zinc-200 bg-white">
+      <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+        <a href="/" class="flex items-center gap-2 text-base font-semibold">
+          <span class="grid size-7 place-items-center rounded-md bg-zinc-900 text-xs text-white">$</span>
+          Expense tracker
+        </a>
+        <nav class="flex gap-4 text-sm text-zinc-500">
+          <a href="/" class="hover:text-zinc-900">Expenses</a>
+          <a href="/archive" class="hover:text-zinc-900">Archive</a>
+          <a
+            href="/report"
+            class="hover:text-zinc-900"
+            hx-get="/report"
+            hx-target="main"
+            hx-select="main"
+            hx-swap="outerHTML"
+            hx-push-url="true"
+          >
+            Report
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-6 py-10">
+      <%= yield %>
+    </main>
+  </body>
+</html>

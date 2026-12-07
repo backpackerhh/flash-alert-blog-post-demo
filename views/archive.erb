@@ -1,0 +1,18 @@
+<section class="rounded-xl border border-zinc-200 bg-white shadow-sm">
+  <div class="border-b border-zinc-200 px-5 py-4">
+    <h1 class="text-lg font-semibold">Archive</h1>
+    <p class="text-xs text-zinc-500">Approved expenses</p>
+  </div>
+
+  <ul class="divide-y divide-zinc-100">
+    <% if expenses.empty? %>
+      <li class="px-5 py-3 text-sm text-zinc-500">Nothing archived yet</li>
+    <% end %>
+    <% expenses.each do |expense| %>
+      <li class="flex justify-between px-5 py-3 text-sm text-zinc-500">
+        <span><%= h(expense.description) %></span>
+        <span class="tabular-nums"><%= money(expense.amount_cents) %></span>
+      </li>
+    <% end %>
+  </ul>
+</section>
